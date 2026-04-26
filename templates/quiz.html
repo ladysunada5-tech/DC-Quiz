@@ -1,0 +1,29 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="progress-container">
+    <div class="progress-fill" style="width: {{ progress }}%;"></div>
+</div>
+
+<div class="glass-panel" id="quiz-container">
+    <small style="color: var(--electric-blue)">MISSION PROGRESS: {{ question.id }} / {{ total }}</small>
+    <h2>{{ question.q }}</h2>
+    
+    <form action="/quiz" method="POST" id="quiz-form">
+        {% for option in question.options %}
+        <button type="submit" name="answer" value="{{ option }}" class="btn-dc">
+            {{ option }}
+        </button>
+        {% endfor %}
+    </form>
+</div>
+
+<script>
+    // Logic for smooth transitions and shake feedback
+    const form = document.getElementById('quiz-form');
+    const panel = document.getElementById('quiz-container');
+
+    form.addEventListener('submit', function(e) {
+        // Optional: add JS validation here for immediate visual feedback before POSTing
+    });
+</script>
+{% endblock %}

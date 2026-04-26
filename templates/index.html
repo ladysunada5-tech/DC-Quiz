@@ -1,0 +1,21 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="glass-panel" style="text-align: center;">
+    <h1 style="font-size: 3rem; margin-bottom: 0.5rem;">DC <span style="color: var(--jl-gold);">Multiverse</span></h1>
+    <p style="color: var(--electric-blue); letter-spacing: 3px; font-weight: bold; margin-bottom: 2rem;">
+        KNOWLEDGE ASSESSMENT PROTOCOL
+    </p>
+    
+    <div style="border-top: 1px solid var(--glass-border); padding-top: 2rem;">
+        <p style="font-family: 'Oswald'; opacity: 0.8; margin-bottom: 2rem;">
+            Are you a protector of the Multiverse or a threat to the timeline? 
+            Proceed to begin the mission.
+        </p>
+        <a href="{{ url_for('quiz') }}" style="text-decoration: none;">
+            <button class="btn-dc" style="font-size: 1.2rem; letter-spacing: 2px;">
+                Enter the Multiverse
+            </button>
+        </a>
+    </div>
+</div>
+{% endblock %}
